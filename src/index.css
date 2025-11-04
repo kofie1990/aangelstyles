@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Parisienne&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Luxury Hair Salon Design System - Black & Gold Theme */
+
+@layer base {
+  :root {
+    /* Primary Colors - Deep Elegant Black */
+    --background: 0 0% 2%;
+    --foreground: 45 100% 88%;
+
+    /* Card & Surface Colors */
+    --card: 0 0% 5%;
+    --card-foreground: 45 100% 88%;
+
+    --popover: 0 0% 4%;
+    --popover-foreground: 45 100% 88%;
+
+    /* Brand Colors - Luxurious Gold */
+    --primary: 45 100% 70%;
+    --primary-foreground: 0 0% 2%;
+
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 45 100% 88%;
+
+    /* Accent & Muted */
+    --muted: 0 0% 12%;
+    --muted-foreground: 45 20% 65%;
+
+    --accent: 45 100% 70%;
+    --accent-foreground: 0 0% 2%;
+
+    /* Status Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 45 100% 88%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 45 100% 88%;
+
+    /* Interactive Elements */
+    --border: 0 0% 15%;
+    --input: 0 0% 10%;
+    --ring: 45 100% 70%;
+
+    --radius: 0.75rem;
+
+    /* Custom Design Tokens */
+    --gold-50: 45 100% 95%;
+    --gold-100: 45 100% 88%;
+    --gold-500: 45 100% 70%;
+    --gold-600: 45 100% 60%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(45, 100%, 70%) 0%, hsl(45, 100%, 60%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 5%) 0%, hsl(0, 0%, 8%) 100%);
+    --gradient-accent: linear-gradient(90deg, hsl(45, 100%, 70%) 0%, hsl(45, 80%, 65%) 100%);
+
+    /* Shadows */
+    --shadow-luxury: 0 20px 60px -10px hsl(0, 0%, 0%, 0.6);
+    --shadow-gold: 0 8px 32px -8px hsl(45, 100%, 70%, 0.3);
+    --shadow-card: 0 4px 24px -4px hsl(0, 0%, 0%, 0.4);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-dancing;
+  }
+}
+
+@layer components {
+  /* Hero Button Variant */
+  .btn-hero {
+    @apply bg-gradient-to-r from-primary to-accent text-primary-foreground px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 hover:shadow-[var(--shadow-gold)] hover:scale-105 active:scale-95;
+  }
+
+  /* Luxury Card Variant */
+  .card-luxury {
+    @apply bg-gradient-to-br from-card to-secondary border border-border/50 rounded-2xl p-6 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-luxury)] transition-all duration-500;
+  }
+
+  /* Gold Accent Text */
+  .text-gold {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+
+  /* Smooth Hover Animation */
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  /* Input Luxury Style */
+  .input-luxury {
+    @apply bg-input border border-border/30 rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all duration-300;
+  }
+}
